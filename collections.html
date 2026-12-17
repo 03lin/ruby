@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1. 珠寶典藏 | 晶紅翠 Infinity Jade & Ruby</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldDeep: { 950: '#0B2117', 900: '#123524', 800: '#1A4731', 700: '#265E42', 100: '#E7EFEA' },
+            pigeonRuby: { 900: '#5E111D', 800: '#8B1E2E', 700: '#A62639', 100: '#F9E8EB' },
+            champagne: { 600: '#A37F38', 500: '#C5A059', 400: '#D8B979', 200: '#EFE3C8', 100: '#FAF6ED' },
+            ivory: '#FAF8F5',
+            sageMist: '#F1F3EE',
+            ink: '#1C1D1C',
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', '"Playfair Display"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            display: ['"Playfair Display"', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    .font-serif-tc { font-family: 'Noto Serif TC', 'Playfair Display', serif; }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .nav-dropdown-group:hover .nav-dropdown-menu,
+    .nav-dropdown-group:focus-within .nav-dropdown-menu {
+      opacity: 1; visibility: visible; transform: translateY(0); pointer-events: auto;
+    }
+    @keyframes pageFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-fade { animation: pageFade 0.3s ease-out forwards; }
+    .hero-parallax-viewport { aspect-ratio: 1920 / 800; min-height: 460px; max-height: 800px; }
+    .hero-parallax-layer { will-change: transform; transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes kenBurnsSlow {
+      0% { transform: scale(1) translate3d(0, 0, 0); }
+      50% { transform: scale(1.07) translate3d(-1%, -0.8%, 0); }
+      100% { transform: scale(1) translate3d(0, 0, 0); }
+    }
+    .hero-ken-burns { animation: kenBurnsSlow 14s ease-in-out infinite; }
+    @keyframes heroTextReveal {
+      0% { opacity: 0; transform: translateY(14px); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .hero-text-animate { animation: heroTextReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-20deg); opacity: 0; }
+      40% { opacity: 0.35; }
+      100% { transform: translateX(220%) skewX(-20deg); opacity: 0; }
+    }
+    .hero-shimmer-beam { animation: shimmerSweep 6s ease-in-out infinite; }
+    @keyframes eqPulse { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+    .eq-bar-1 { animation: eqPulse 0.9s ease-in-out infinite; }
+    .eq-bar-2 { animation: eqPulse 0.65s ease-in-out infinite 0.2s; }
+    .eq-bar-3 { animation: eqPulse 0.8s ease-in-out infinite 0.4s; }
+  </style>
+</head>
+<body class="bg-ivory text-ink font-sans antialiased flex flex-col min-h-screen selection:bg-emeraldDeep-900 selection:text-champagne-200">
+
+  <!-- ==================== 全站固定頁首 (STICKY HEADER) ==================== -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-stone-200/90 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- 品牌 Logo -->
+        <a href="index.html" class="flex items-center gap-3 text-left group focus:outline-none shrink-0" aria-label="晶紅翠 lch 返回首頁">
+          <div class="w-12 h-11 rounded-xl bg-white/95 flex items-center justify-center border border-stone-200/90 shadow-xs px-1.5 py-1 group-hover:border-champagne-500 transition">
+            <svg class="w-full h-full" viewBox="0 0 160 126" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="hdrFacetRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#B94B63"/><stop offset="55%" stop-color="#8B1E2E"/><stop offset="100%" stop-color="#52121D"/></linearGradient>
+                <linearGradient id="hdrFacetJade" x1="0" y1="1" x2="1" y2="0"><stop offset="0%" stop-color="#6C9A84"/><stop offset="50%" stop-color="#1A5A3E"/><stop offset="100%" stop-color="#0B2E1E"/></linearGradient>
+                <linearGradient id="hdrLchGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#9A4557"/><stop offset="45%" stop-color="#D7CCC6"/><stop offset="100%" stop-color="#9A4557"/></linearGradient>
+              </defs>
+              <polygon points="18,16 40,4 52,18 32,26" fill="url(#hdrFacetRed)"/>
+              <polygon points="40,4 64,14 52,18" fill="#3E2A2E"/>
+              <polygon points="6,34 18,16 32,26 22,42" fill="#769A88"/>
+              <polygon points="32,26 52,18 64,14 48,36" fill="#A63A50"/>
+              <polygon points="2,52 6,34 22,42 16,58" fill="#174D36"/>
+              <polygon points="22,42 32,26 48,36 30,54" fill="#5A232E"/>
+              <polygon points="48,36 64,14 80,32 68,44" fill="#232433"/>
+              <polygon points="4,66 2,52 16,58 18,74" fill="#1E2538"/>
+              <polygon points="16,58 30,54 28,74 18,74" fill="#B24359"/>
+              <polygon points="18,74 28,74 44,86 24,84" fill="#1E2538"/>
+              <polygon points="28,74 46,66 62,76 44,86" fill="url(#hdrFacetRed)"/>
+              <polygon points="46,66 78,44 92,52 62,76" fill="#89A899"/>
+              <polygon points="78,44 102,22 114,32 92,52" fill="#D596A1"/>
+              <polygon points="62,76 92,52 104,62 76,84" fill="url(#hdrFacetJade)"/>
+              <polygon points="44,86 62,76 76,84 56,88" fill="#1B4332"/>
+              <polygon points="102,22 118,8 134,18 114,32" fill="#C4257B"/>
+              <polygon points="118,8 142,10 134,18" fill="#7D293B"/>
+              <polygon points="134,18 142,10 156,28 144,36" fill="#232433"/>
+              <polygon points="92,52 114,32 132,36 112,56" fill="#24533E"/>
+              <polygon points="132,36 144,36 158,52 142,56" fill="url(#hdrFacetJade)"/>
+              <polygon points="144,36 156,28 158,52" fill="#232433"/>
+              <polygon points="86,66 104,62 116,74 96,78" fill="#5D1B27"/>
+              <polygon points="96,78 116,74 128,86 106,86" fill="#24302C"/>
+              <polygon points="116,74 134,64 144,78 128,86" fill="#136F3E"/>
+              <polygon points="134,64 156,56 156,74 144,78" fill="#1B4332"/>
+              <polygon points="128,86 144,78 154,84 138,88" fill="#7A2433"/>
+              <text x="80" y="121" text-anchor="middle" font-family="'Noto Sans TC', 'Inter', sans-serif" font-weight="700" font-size="34" letter-spacing="1" fill="url(#hdrLchGrad)">lch</text>
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-baseline gap-2">
+              <span class="font-serif-tc text-xl font-bold tracking-widest text-emeraldDeep-900">晶紅翠</span>
+              <span class="font-sans text-xs tracking-widest font-bold bg-gradient-to-r from-[#9A4557] via-[#B89F9A] to-[#9A4557] bg-clip-text text-transparent">lch</span>
+            </div>
+            <p class="text-[10px] tracking-[0.2em] text-stone-500 hidden sm:block">INFINITY JADE & RUBY</p>
+          </div>
+        </a>
+
+        <!-- 桌機版主選單 -->
+        <nav class="hidden xl:flex items-center space-x-1" aria-label="全站主導覽">
+          <a href="index.html" class="px-3 py-2 rounded-lg text-sm font-medium tracking-wider text-ink hover:bg-stone-200/70 transition">首頁</a>
+
+          <div class="relative nav-dropdown-group">
+            <a href="collections.html#1.1" class="px-3 py-2 rounded-lg text-sm font-semibold tracking-wider bg-emeraldDeep-100 text-emeraldDeep-900 transition inline-flex items-center gap-1">
+              <span>1. 珠寶典藏</span>
+              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
+              <div class="rounded-2xl bg-white border border-stone-200 shadow-xl p-2 space-y-1">
+                <a href="collections.html#1.1" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">1.1 熱門經典系列</a>
+                <a href="collections.html#1.2" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">1.2 專屬客製系列</a>
+                <a href="collections.html#1.3" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">1.3 限量預購系列</a>
+                <a href="collections.html#1.4" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">1.4 單品詳細頁（證書與模擬）</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative nav-dropdown-group">
+            <a href="academy.html#2.1" class="px-3 py-2 rounded-lg text-sm font-medium tracking-wider text-ink hover:bg-stone-200/70 transition inline-flex items-center gap-1">
+              <span>2. 寶石智庫</span>
+              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 absolute left-0 top-full pt-2 w-60 z-50">
+              <div class="rounded-2xl bg-white border border-stone-200 shadow-xl p-2 space-y-1">
+                <a href="academy.html#2.1" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">2.1 翡翠與彩寶鑑賞學</a>
+                <a href="academy.html#2.2" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">2.2 珠寶設計與幾何美學</a>
+                <a href="academy.html#2.3" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">2.3 日常保養與保值指南</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative nav-dropdown-group">
+            <a href="bespoke.html#3.1" class="px-3 py-2 rounded-lg text-sm font-medium tracking-wider text-ink hover:bg-stone-200/70 transition inline-flex items-center gap-1">
+              <span>3. 私人訂製模擬</span>
+              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50">
+              <div class="rounded-2xl bg-white border border-stone-200 shadow-xl p-2 space-y-1">
+                <a href="bespoke.html#3.1" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">3.1 互動式珠寶需求模擬器</a>
+                <a href="bespoke.html#3.2" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">3.2 我的模擬清單（暫存與匯入）</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative nav-dropdown-group">
+            <a href="salon.html#4.1" class="px-3 py-2 rounded-lg text-sm font-medium tracking-wider text-ink hover:bg-stone-200/70 transition inline-flex items-center gap-1">
+              <span>4. 鑑賞與諮詢</span>
+              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50">
+              <div class="rounded-2xl bg-white border border-stone-200 shadow-xl p-2 space-y-1">
+                <a href="salon.html#4.1" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">4.1 一對一鑑賞預約表單</a>
+                <a href="salon.html#4.2" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">4.2 寶石優雅體驗說明</a>
+                <a href="salon.html#4.3" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">4.3 沙龍據點與交通指引</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="relative nav-dropdown-group">
+            <a href="story.html#5.1" class="px-3 py-2 rounded-lg text-sm font-medium tracking-wider text-ink hover:bg-stone-200/70 transition inline-flex items-center gap-1">
+              <span>5. 品牌故事</span>
+              <svg class="w-3.5 h-3.5 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 absolute left-0 top-full pt-2 w-64 z-50">
+              <div class="rounded-2xl bg-white border border-stone-200 shadow-xl p-2 space-y-1">
+                <a href="story.html#5.1" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">5.1 關於晶紅翠（品牌理念）</a>
+                <a href="story.html#5.2" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">5.2 歷年展覽與藝術實紀</a>
+                <a href="story.html#5.3" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-ink hover:bg-emeraldDeep-100 hover:text-emeraldDeep-900 transition">5.3 媒體報導與合作鑑定夥伴</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <!-- 右側功能列 -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <a href="bespoke.html#3.2" aria-label="查看 3.2 我的模擬清單" class="relative p-2.5 rounded-full text-stone-700 hover:text-emeraldDeep-900 hover:bg-stone-200/70 transition" title="3.2 我的模擬清單">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span id="headerSimBadge" class="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-pigeonRuby-800 text-white text-[10px] font-bold flex items-center justify-center">1</span>
+          </a>
+
+          <div class="relative nav-dropdown-group">
+            <a href="club.html#6.1" class="px-4 py-2 rounded-full text-xs sm:text-sm font-medium tracking-wider bg-emeraldDeep-900 text-white hover:bg-emeraldDeep-800 border border-champagne-500/60 shadow-sm transition flex items-center gap-1.5">
+              <svg class="w-4 h-4 text-champagne-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+              <span id="headerClubLabel">6. 藏家俱樂部</span>
+              <svg class="w-3.5 h-3.5 text-champagne-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <div class="nav-dropdown-menu opacity-0 invisible translate-y-2 pointer-events-none transition-all duration-200 absolute right-0 top-full pt-2 w-72 z-50">
+              <div class="rounded-2xl bg-emeraldDeep-950 text-white border border-champagne-500/50 shadow-2xl p-2 space-y-1">
+                <div class="px-3.5 py-2 border-b border-white/10 text-[10px] tracking-[0.2em] text-champagne-400">COLLECTOR CLUB PORTAL</div>
+                <a href="club.html#6.1" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-stone-200 hover:bg-white/10 hover:text-champagne-400 transition">6.1 會員登入 / 註冊與密碼重設</a>
+                <a href="club.html#6.2" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-stone-200 hover:bg-white/10 hover:text-champagne-400 transition">6.2 訂製進度追蹤（五階段工藝）</a>
+                <a href="club.html#6.3" class="block px-3.5 py-2.5 rounded-xl text-xs font-medium text-stone-200 hover:bg-white/10 hover:text-champagne-400 transition">6.3 數位鑑定保證書與免費保養預約</a>
+              </div>
+            </div>
+          </div>
+
+          <button onclick="toggleMobileDrawer()" aria-label="展開全站導覽" class="xl:hidden p-2.5 rounded-xl text-emeraldDeep-900 hover:bg-stone-200/70 transition">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 行動裝置全站導覽抽屜 -->
+    <div id="mobileDrawer" class="hidden xl:hidden bg-ivory border-t border-stone-200 px-4 py-4 max-h-[80vh] overflow-y-auto shadow-xl space-y-4">
+      <a href="index.html" class="block w-full text-left px-3 py-2 rounded-xl text-sm font-semibold text-emeraldDeep-900 bg-emeraldDeep-100/70">首頁 (Home)</a>
+      <div class="space-y-1">
+        <p class="px-3 text-xs font-bold text-champagne-600">1. 珠寶典藏</p>
+        <div class="grid grid-cols-2 gap-1.5 pl-2">
+          <a href="collections.html#1.1" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">1.1 熱門經典系列</a>
+          <a href="collections.html#1.2" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">1.2 專屬客製系列</a>
+          <a href="collections.html#1.3" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">1.3 限量預購系列</a>
+          <a href="collections.html#1.4" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">1.4 單品詳細頁</a>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <p class="px-3 text-xs font-bold text-champagne-600">2. 寶石智庫</p>
+        <div class="grid grid-cols-1 gap-1.5 pl-2">
+          <a href="academy.html#2.1" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">2.1 翡翠與彩寶鑑賞學</a>
+          <a href="academy.html#2.2" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">2.2 珠寶設計與幾何美學</a>
+          <a href="academy.html#2.3" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">2.3 日常保養與保值指南</a>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <p class="px-3 text-xs font-bold text-champagne-600">3. 私人訂製模擬</p>
+        <div class="grid grid-cols-2 gap-1.5 pl-2">
+          <a href="bespoke.html#3.1" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">3.1 互動式模擬器</a>
+          <a href="bespoke.html#3.2" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">3.2 我的模擬清單</a>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <p class="px-3 text-xs font-bold text-champagne-600">4. 鑑賞與諮詢</p>
+        <div class="grid grid-cols-1 gap-1.5 pl-2">
+          <a href="salon.html#4.1" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">4.1 一對一鑑賞預約表單</a>
+          <a href="salon.html#4.2" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">4.2 寶石優雅體驗說明</a>
+          <a href="salon.html#4.3" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">4.3 沙龍據點與交通指引</a>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <p class="px-3 text-xs font-bold text-champagne-600">5. 品牌故事</p>
+        <div class="grid grid-cols-1 gap-1.5 pl-2">
+          <a href="story.html#5.1" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">5.1 關於晶紅翠</a>
+          <a href="story.html#5.2" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">5.2 歷年展覽與藝術實紀</a>
+          <a href="story.html#5.3" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">5.3 媒體報導與合作鑑定夥伴</a>
+        </div>
+      </div>
+      <div class="space-y-1">
+        <p class="px-3 text-xs font-bold text-pigeonRuby-800">6. 藏家俱樂部</p>
+        <div class="grid grid-cols-1 gap-1.5 pl-2">
+          <a href="club.html#6.1" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">6.1 會員登入 / 註冊與忘記密碼</a>
+          <a href="club.html#6.2" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">6.2 訂製進度追蹤</a>
+          <a href="club.html#6.3" class="px-3 py-2 rounded-lg text-xs bg-white border border-stone-200">6.3 數位鑑定保證書與免費保養預約</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="flex-grow">
+
+    <section class="page-fade">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5 pb-3 border-b border-stone-200/80">
+          <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-emeraldDeep-900 text-emeraldDeep-900 hover:text-white border border-stone-300 text-xs font-semibold transition"><span>←</span><span>回首頁</span></a>
+          <nav class="text-xs text-stone-500 flex items-center gap-2"><a href="index.html" class="hover:text-emeraldDeep-900">首頁</a><span>&gt;</span><span>1. 珠寶典藏</span><span>&gt;</span><span id="crumb-sub" class="text-emeraldDeep-900 font-semibold">1.1 熱門經典系列</span></nav>
+        </div>
+        <div class="rounded-2xl bg-sageMist/90 border border-stone-200/90 p-3.5 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-[11px] font-bold tracking-[0.18em] text-champagne-600 uppercase px-2 shrink-0">1. 珠寶典藏</span>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchSub('1.1')" data-subtab="1.1" class="subtab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition">1.1 熱門經典系列</button>
+            <button onclick="switchSub('1.2')" data-subtab="1.2" class="subtab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition">1.2 專屬客製系列</button>
+            <button onclick="switchSub('1.3')" data-subtab="1.3" class="subtab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition">1.3 限量預購系列</button>
+            <button onclick="switchSub('1.4')" data-subtab="1.4" class="subtab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium transition">1.4 單品詳細頁</button>
+          </div>
+        </div>
+
+        <div id="subview-1.1" class="subview-panel space-y-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div><span class="text-xs font-semibold tracking-[0.2em] text-champagne-600">1.1 SIGNATURE CLASSICS</span><h1 class="font-serif-tc text-3xl font-semibold text-emeraldDeep-900 mt-1">1.1 熱門經典系列</h1></div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="filterClassicGrid('全部')" class="classic-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-emeraldDeep-900 text-white">全部</button>
+              <button onclick="filterClassicGrid('翡翠')" class="classic-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-stone-200">緬甸翡翠</button>
+              <button onclick="filterClassicGrid('紅寶')" class="classic-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-stone-200">無燒紅寶</button>
+              <button onclick="filterClassicGrid('藍寶')" class="classic-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-stone-200">皇家藍寶</button>
+            </div>
+          </div>
+          <div id="classicGridContainer" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+
+        <div id="subview-1.2" class="subview-panel hidden space-y-8">
+          <div><span class="text-xs font-semibold tracking-[0.2em] text-champagne-600">1.2 BESPOKE ARCHIVE</span><h1 class="font-serif-tc text-3xl font-semibold text-emeraldDeep-900 mt-1">1.2 專屬客製系列</h1></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="rounded-3xl bg-white border border-stone-200 p-8 space-y-5 shadow-xs">
+              <div class="flex items-center justify-between"><span class="px-3 py-1 rounded-full bg-emeraldDeep-100 text-emeraldDeep-900 text-xs font-semibold">高訂案例 #B-202601</span><span class="text-xs text-stone-500">工期：4 – 6 週</span></div>
+              <h3 class="font-serif-tc text-2xl font-semibold text-ink">《八角星芒》老坑帝王綠幾何建築戒</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">依據家族傳承蛋面翡翠重新繪製 3D 幾何八角戒台，採用 18K 香檳金手工霧面拉絲工藝。</p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="openProductDetailPage(1)" class="px-5 py-2.5 rounded-full border border-stone-300 text-xs font-medium">檢視 1.4 單品詳情</button>
+                <a href="bespoke.html?gem=jade&cut=cabochon&mount=goldRing&engraving=Eightfold%202026#3.1" class="px-5 py-2.5 rounded-full bg-emeraldDeep-900 text-white text-xs font-semibold">一鍵帶入 3.1 模擬器 →</a>
+              </div>
+            </div>
+            <div class="rounded-3xl bg-white border border-stone-200 p-8 space-y-5 shadow-xs">
+              <div class="flex items-center justify-between"><span class="px-3 py-1 rounded-full bg-pigeonRuby-100 text-pigeonRuby-800 text-xs font-semibold">高訂案例 #B-202604</span><span class="text-xs text-stone-500">工期：5 – 7 週</span></div>
+              <h3 class="font-serif-tc text-2xl font-semibold text-ink">《雙生緋翠》無燒鴿血紅與翡翠兩用墜</h3>
+              <p class="text-sm text-stone-600 leading-relaxed">隱藏式可轉換結構設計，既可作為晚宴禮服胸針，亦可卸下扣針搭配 18K 玫瑰金鍊成為日常墜飾。</p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <button onclick="openProductDetailPage(2)" class="px-5 py-2.5 rounded-full border border-stone-300 text-xs font-medium">檢視 1.4 單品詳情</button>
+                <a href="bespoke.html?gem=ruby&cut=emerald&mount=whitePendant&engraving=Crimson%20Jade#3.1" class="px-5 py-2.5 rounded-full bg-emeraldDeep-900 text-white text-xs font-semibold">一鍵帶入 3.1 模擬器 →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="subview-1.3" class="subview-panel hidden space-y-8">
+          <div><span class="text-xs font-semibold tracking-[0.2em] text-pigeonRuby-800">1.3 LIMITED PRE-ORDER</span><h1 class="font-serif-tc text-3xl font-semibold text-emeraldDeep-900 mt-1">1.3 限量預購系列</h1></div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="rounded-3xl bg-emeraldDeep-950 text-white p-8 border border-champagne-500/45 space-y-6">
+              <div class="flex items-center justify-between"><span class="px-3 py-1 rounded-full bg-champagne-500 text-emeraldDeep-950 text-xs font-bold">限量編號 01 – 03</span><span class="text-xs text-champagne-300">僅剩 1 / 3 席</span></div>
+              <h3 class="font-serif-tc text-2xl font-semibold">《帕敢星河》老坑玻璃種帝王綠蛋面限量組</h3>
+              <p class="text-sm text-stone-300">同塊原石開出的三顆頂級玻璃種帝王綠蛋面，附台灣鑑定所與 GIA 雙證書。</p>
+              <div class="flex items-center justify-between pt-2"><span class="font-serif-tc text-xl font-semibold text-champagne-400">NT$ 980,000 起</span><a href="salon.html#4.1" class="px-6 py-3 rounded-full bg-champagne-500 text-emeraldDeep-950 font-semibold text-xs">立即預購登記</a></div>
+            </div>
+            <div class="rounded-3xl bg-white border border-stone-200 p-8 space-y-6 shadow-xs">
+              <div class="flex items-center justify-between"><span class="px-3 py-1 rounded-full bg-pigeonRuby-800 text-white text-xs font-bold">限量編號 01 – 02</span><span class="text-xs text-pigeonRuby-800 font-semibold">僅剩 1 / 2 席</span></div>
+              <h3 class="font-serif-tc text-2xl font-semibold text-ink">《抹谷之心》3.08ct 無燒鴿血紅枕形裸石</h3>
+              <p class="text-sm text-stone-600">極為罕見的 3 克拉以上緬甸抹谷天然無燒鴿血紅，附 GRS 鉑金級別證書。</p>
+              <div class="flex items-center justify-between pt-2"><span class="font-serif-tc text-xl font-semibold text-emeraldDeep-900">NT$ 1,450,000</span><a href="salon.html#4.1" class="px-6 py-3 rounded-full bg-emeraldDeep-900 text-white font-semibold text-xs">立即預購登記</a></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="subview-1.4" class="subview-panel hidden space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div><span class="text-xs font-semibold tracking-[0.2em] text-champagne-600">1.4 MASTERPIECE DETAIL & CERTIFICATE</span><h1 id="detailPageTitle" class="font-serif-tc text-2xl sm:text-3xl font-semibold text-emeraldDeep-900 mt-1">翠微・老坑帝王綠翡翠幾何戒</h1></div>
+            <select id="detailProductSelector" onchange="openProductDetailPage(Number(this.value))" class="px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-xs font-medium">
+              <option value="1">01. 翠微・老坑帝王綠翡翠幾何戒</option>
+              <option value="2">02. 緋光・抹谷無燒鴿血紅切面戒</option>
+              <option value="3">03. 星淵・皇家藍寶石極簡鎖骨鍊</option>
+              <option value="4">04. 青瀾・高冰種飄花翡翠圓珠耳環</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-6 rounded-3xl bg-emeraldDeep-950 text-white p-8 border border-champagne-500/45 flex flex-col justify-between">
+              <div class="flex items-center justify-between"><span id="detailAngleBadge" class="px-3 py-1 rounded-full bg-white/10 text-champagne-300 text-xs">正面主石俯視（0°）</span><span id="detailCertTag" class="text-xs text-emerald-300">✓ GIA / 台灣雙證書認證</span></div>
+              <div id="detailPageSvgStage" class="my-8 flex items-center justify-center min-h-[240px] transition-transform duration-500"></div>
+              <div class="grid grid-cols-3 gap-2 pt-4 border-t border-white/15">
+                <button onclick="setDetailAngle(0, '正面主石俯視（0°）')" class="py-2 rounded-xl bg-white/10 hover:bg-champagne-500 hover:text-emeraldDeep-950 text-xs">正面俯視 0°</button>
+                <button onclick="setDetailAngle(25, '45° 幾何戒托側視')" class="py-2 rounded-xl bg-white/10 hover:bg-champagne-500 hover:text-emeraldDeep-950 text-xs">側視角度 45°</button>
+                <button onclick="setDetailAngle(-25, '135° 透光水頭檢視')" class="py-2 rounded-xl bg-white/10 hover:bg-champagne-500 hover:text-emeraldDeep-950 text-xs">透光檢視 135°</button>
+              </div>
+            </div>
+            <div class="lg:col-span-6 rounded-3xl bg-white border border-stone-200 p-8 flex flex-col justify-between space-y-6 shadow-xs">
+              <div class="space-y-4">
+                <div class="flex items-baseline justify-between"><span id="detailPageCategory" class="text-xs font-semibold text-pigeonRuby-800">翡翠 ・ 圓珠蛋面</span><span id="detailPagePrice" class="font-serif-tc text-2xl font-bold text-emeraldDeep-900">NT$ 368,000</span></div>
+                <p id="detailPageStory" class="text-sm text-stone-600 leading-relaxed"></p>
+                <div class="rounded-2xl bg-ivory p-5 border border-stone-200/80 space-y-2 text-xs">
+                  <div class="flex justify-between py-1 border-b border-stone-200/70"><span class="text-stone-500">主石品種與產地</span><strong id="specOrigin"></strong></div>
+                  <div class="flex justify-between py-1 border-b border-stone-200/70"><span class="text-stone-500">車工與比例</span><strong id="specCut"></strong></div>
+                  <div class="flex justify-between py-1 border-b border-stone-200/70"><span class="text-stone-500">貴金屬與鑲嵌</span><strong id="specMetal"></strong></div>
+                  <div class="flex justify-between py-1"><span class="text-stone-500">國際鑑定證書護照</span><strong id="specCert" class="text-emeraldDeep-900"></strong></div>
+                </div>
+              </div>
+              <div class="space-y-3 pt-2">
+                <button onclick="goSimWithDetail()" class="w-full py-4 rounded-full bg-emeraldDeep-900 hover:bg-emeraldDeep-800 text-white font-semibold text-sm tracking-widest shadow-md">✦ 帶入 3.1 私人訂製模擬器客製調整</button>
+                <a href="salon.html#4.1" class="block text-center w-full py-3 rounded-full border border-stone-300 hover:border-emeraldDeep-900 text-ink text-xs sm:text-sm font-medium">預約 4.1 一對一實體沙龍鑑賞</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- 全站三大禮遇區塊 -->
+    <section class="border-t border-stone-200 bg-sageMist/85 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="text-center mb-8">
+          <span class="text-[11px] tracking-[0.25em] text-champagne-600 font-semibold uppercase">INFINITY PRIVILEGES</span>
+          <h2 class="font-serif-tc text-xl sm:text-2xl font-semibold text-emeraldDeep-900 mt-1">晶紅翠・全站三大尊榮禮遇</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-2xl bg-white p-6 border border-stone-200/90 flex items-start gap-4 shadow-xs">
+            <div class="w-11 h-11 rounded-xl bg-emeraldDeep-900 text-champagne-400 flex items-center justify-center shrink-0">✓</div>
+            <div>
+              <h3 class="font-serif-tc text-base font-semibold text-ink">國際權威雙證書認證</h3>
+              <p class="text-xs text-stone-600 mt-1 leading-relaxed">每件主石均附 GIA / GRS 或台灣珠寶鑑定所雙證書，保證天然無燒與 A 貨純淨品質。</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-white p-6 border border-stone-200/90 flex items-start gap-4 shadow-xs">
+            <div class="w-11 h-11 rounded-xl bg-emeraldDeep-900 text-champagne-400 flex items-center justify-center shrink-0">♥</div>
+            <div>
+              <h3 class="font-serif-tc text-base font-semibold text-ink">終身免費保養與專業翻新服務</h3>
+              <p class="text-xs text-stone-600 mt-1 leading-relaxed">提供終身專業清潔、戒爪安全健檢、拋光翻新與免費一次戒圍微調服務。</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-white p-6 border border-stone-200/90 flex items-start gap-4 shadow-xs">
+            <div class="w-11 h-11 rounded-xl bg-emeraldDeep-900 text-champagne-400 flex items-center justify-center shrink-0">✦</div>
+            <div>
+              <h3 class="font-serif-tc text-base font-semibold text-ink">專屬 VIP 私人沙龍鑑賞禮遇</h3>
+              <p class="text-xs text-stone-600 mt-1 leading-relaxed">享有一對一私密鑑賞空間、年度礦區新貨優先預覽權與全台灣專人保價親送服務。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-emeraldDeep-950 text-stone-300 border-t border-champagne-500/35">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-white/15">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-11 rounded-xl bg-white/95 p-1.5 flex items-center justify-center shrink-0">
+              <svg class="w-full h-full" viewBox="0 0 160 126" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="18,16 40,4 52,18 32,26" fill="#9A3348"/><polygon points="6,34 18,16 32,26 22,42" fill="#769A88"/>
+                <polygon points="32,26 52,18 64,14 48,36" fill="#A63A50"/><polygon points="2,52 6,34 22,42 16,58" fill="#174D36"/>
+                <polygon points="48,36 64,14 80,32 68,44" fill="#232433"/><polygon points="4,66 2,52 16,58 18,74" fill="#1E2538"/>
+                <polygon points="16,58 30,54 28,74 18,74" fill="#B24359"/><polygon points="28,74 46,66 62,76 44,86" fill="#8B1E2E"/>
+                <polygon points="46,66 78,44 92,52 62,76" fill="#89A899"/><polygon points="78,44 102,22 114,32 92,52" fill="#D596A1"/>
+                <polygon points="62,76 92,52 104,62 76,84" fill="#1A5A3E"/><polygon points="102,22 118,8 134,18 114,32" fill="#C4257B"/>
+                <polygon points="134,18 142,10 156,28 144,36" fill="#232433"/><polygon points="92,52 114,32 132,36 112,56" fill="#24533E"/>
+                <polygon points="132,36 144,36 158,52 142,56" fill="#1A5A3E"/><polygon points="86,66 104,62 116,74 96,78" fill="#5D1B27"/>
+                <polygon points="116,74 134,64 144,78 128,86" fill="#136F3E"/><polygon points="128,86 144,78 154,84 138,88" fill="#7A2433"/>
+                <text x="80" y="121" text-anchor="middle" font-family="'Noto Sans TC', 'Inter', sans-serif" font-weight="700" font-size="34" fill="#9A4557">lch</text>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-2">
+                <span class="font-serif-tc text-xl font-bold tracking-widest text-white">晶紅翠</span>
+                <span class="font-sans text-xs font-bold tracking-widest text-champagne-400">lch</span>
+              </div>
+              <p class="text-[11px] tracking-widest text-stone-400">Infinity Jade & Ruby</p>
+            </div>
+          </div>
+          <p class="text-xs text-stone-400 leading-relaxed max-w-sm">低調奢侈，豐富無限，打造專屬自己的永恆寶石。專注於天然緬甸翡翠、無燒鴿血紅寶與皇家藍寶之當代幾何高訂設計。</p>
+          <div class="flex flex-wrap gap-x-4 gap-y-2 pt-2 text-xs">
+            <a href="story.html#5.1" class="hover:text-champagne-400">5.1 關於晶紅翠</a>
+            <a href="collections.html#1.1" class="hover:text-champagne-400">1.1 熱門經典</a>
+            <a href="academy.html#2.1" class="hover:text-champagne-400">2.1 寶石智庫</a>
+            <a href="club.html#6.3" class="hover:text-champagne-400">6.3 數位保證書</a>
+          </div>
+        </div>
+        <div class="md:col-span-4 space-y-2 text-xs">
+          <h4 class="font-serif-tc text-sm font-semibold text-champagne-400 mb-2">聯絡資訊與旗艦沙龍</h4>
+          <p>Email：vip@infinityjaderuby.com.tw</p>
+          <p>Tel：04-2258-8899（週二至週日 11:00–20:00）</p>
+          <p>台中旗艦沙龍：台中市西屯區市政北二路 238 號 12 樓</p>
+        </div>
+        <div class="md:col-span-3 flex flex-col justify-between items-start md:items-end gap-3">
+          <a href="salon.html#4.1" class="px-6 py-2.5 rounded-full bg-champagne-500 hover:bg-champagne-400 text-emeraldDeep-950 font-semibold text-xs tracking-widest transition">預約 4.1 專人鑑賞</a>
+          <a href="index.html" class="px-6 py-2.5 rounded-full border border-white/25 hover:border-champagne-400 text-white text-xs tracking-widest transition">↑ 返回首頁</a>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-[11px] text-stone-500 gap-2">
+        <p>© 2026 晶紅翠 Infinity Jade & Ruby (lch). All Rights Reserved.</p>
+        <p>多頁式 GitHub Pages 架構（index.html + 6 大第一層子網頁）</p>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toastBanner" class="hidden fixed bottom-6 right-6 z-50 bg-emeraldDeep-950 text-white border border-champagne-500/60 px-5 py-3.5 rounded-2xl shadow-2xl text-xs sm:text-sm flex items-center gap-3 page-fade">
+    <span class="w-2.5 h-2.5 rounded-full bg-champagne-400 shrink-0"></span>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      const textEl = document.getElementById('toastText');
+      if (!el || !textEl) return;
+      textEl.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 4200);
+    }
+    function toggleMobileDrawer() {
+      const d = document.getElementById('mobileDrawer');
+      if (d) d.classList.toggle('hidden');
+    }
+    function getSavedSimList() {
+      try {
+        const raw = localStorage.getItem('lch_sim_list');
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [{ id: 101, summary: '緬甸老坑翡翠・圓珠蛋面・18K 香檳金幾何戒台', engraving: 'Infinity 2026', minPrice: 128000, maxPrice: 148000, qty: 1 }];
+    }
+    function setSavedSimList(list) {
+      localStorage.setItem('lch_sim_list', JSON.stringify(list));
+      syncSimBadges();
+    }
+    function syncSimBadges() {
+      const list = getSavedSimList();
+      const total = list.reduce((sum, i) => sum + i.qty, 0);
+      const hb = document.getElementById('headerSimBadge');
+      const sb = document.getElementById('subtabSimBadge');
+      if (hb) hb.textContent = total;
+      if (sb) sb.textContent = total;
+    }
+    function syncClubHeaderLabel() {
+      const savedName = localStorage.getItem('lch_club_member_name');
+      const lbl = document.getElementById('headerClubLabel');
+      if (savedName && lbl) lbl.textContent = savedName;
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      syncSimBadges();
+      syncClubHeaderLabel();
+    });
+  </script>
+
+  <script>
+    const subTitles = { '1.1': '1.1 熱門經典系列', '1.2': '1.2 專屬客製系列', '1.3': '1.3 限量預購系列', '1.4': '1.4 單品詳細頁' };
+    const masterpieces = [
+      { id: 1, title: '翠微・老坑帝王綠翡翠幾何戒', gem: '翡翠', simGemKey: 'jade', simCutKey: 'cabochon', simMountKey: 'goldRing', cutLabel: '圓珠蛋面', occasion: '傳家典藏', priceText: 'NT$ 368,000', origin: '緬甸帕敢天然 A 貨帝王綠翡翠（4.20 ct）', metal: '18K 香檳金幾何包鑲', cert: 'GIA + 台灣珠寶鑑定所雙證書', color: '#059669', highlight: '#6EE7B7', story: '嚴選緬甸帕敢老坑天然玻璃種帝王綠蛋面翡翠，種老水足、色澤濃陽正勻，搭配 18K 香檳金建築感幾何戒托。' },
+      { id: 2, title: '緋光・抹谷無燒鴿血紅切面戒', gem: '紅寶', simGemKey: 'ruby', simCutKey: 'emerald', simMountKey: 'goldRing', cutLabel: '祖母綠階梯切面', occasion: '晚宴盛裝', priceText: 'NT$ 420,000', origin: '緬甸抹谷天然無燒鴿血紅寶石（2.35 ct）', metal: '18K 香檳金與梯形白鑽微鑲', cert: 'GRS 國際權威鑑定證書（No Heat）', color: '#8B1E2E', highlight: '#FDA4AF', story: '緬甸抹谷天然無燒鴿血紅寶石，祖母綠幾何切面綻放深邃絲絨火彩，為晚宴盛裝時刻凝鍊迷人焦點。' },
+      { id: 3, title: '星淵・皇家藍寶石極簡鎖骨鍊', gem: '藍寶', simGemKey: 'sapphire', simCutKey: 'emerald', simMountKey: 'whitePendant', cutLabel: '祖母綠階梯切面', occasion: '日常優雅', priceText: 'NT$ 148,000', origin: '斯里蘭卡天然無燒皇家藍寶石（1.85 ct）', metal: '白 K 金八角幾何包鑲墜飾', cert: 'GIA 國際寶石鑑定證書', color: '#1E3A8A', highlight: '#93C5FD', story: '斯里蘭卡天然皇家藍寶石以無爪幾何包鑲工藝嵌入白 K 金八角框中，輕盈貼合鎖骨線條。' },
+      { id: 4, title: '青瀾・高冰種飄花翡翠圓珠耳環', gem: '翡翠', simGemKey: 'jade', simCutKey: 'cabochon', simMountKey: 'roseEarring', cutLabel: '圓珠蛋面', occasion: '日常優雅', priceText: 'NT$ 128,000', origin: '緬甸天然高冰種飄綠花翡翠（一對共 3.40 ct）', metal: '18K 玫瑰金簡約幾何耳環', cert: '台灣珠寶鑑定所天然 A 貨證書', color: '#10B981', highlight: '#A7F3D0', story: '成對同料取出的高冰種飄綠花蛋面翡翠，質地細膩清透，結合 18K 玫瑰金極簡線條。' }
+    ];
+    let currentDetailItem = masterpieces[0], detailRotationDeg = 0;
+    function switchSub(subId) {
+      document.querySelectorAll('.subview-panel').forEach(p => p.classList.add('hidden'));
+      const t = document.getElementById('subview-' + subId);
+      if (t) t.classList.remove('hidden');
+      document.querySelectorAll('.subtab-btn').forEach(tab => {
+        tab.className = tab.dataset.subtab === subId ? 'subtab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-emeraldDeep-900 text-white shadow-xs transition' : 'subtab-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-medium bg-white border border-stone-200 text-ink hover:border-emeraldDeep-900 transition';
+      });
+      document.getElementById('crumb-sub').textContent = subTitles[subId] || subId;
+      location.hash = subId;
+    }
+    function renderClassicGrid(filterGem = '全部') {
+      const list = filterGem === '全部' ? masterpieces : masterpieces.filter(m => m.gem === filterGem);
+      document.getElementById('classicGridContainer').innerHTML = list.map(item => `
+        <div class="group rounded-3xl bg-white border border-stone-200 overflow-hidden shadow-xs hover:shadow-lg transition flex flex-col">
+          <div class="h-52 bg-emeraldDeep-950 flex items-center justify-center relative p-6">
+            <svg class="w-28 h-28 group-hover:scale-105 transition-transform" viewBox="0 0 120 120" fill="none">
+              <polygon points="60,16 104,60 60,104 16,60" stroke="#C5A059" stroke-width="1.2"/>
+              <ellipse cx="60" cy="60" rx="26" ry="20" fill="url(#cg${item.id})" stroke="#E5C785" stroke-width="2"/>
+              <defs><radialGradient id="cg${item.id}" cx="0.35" cy="0.35" r="0.7"><stop offset="0%" stop-color="${item.highlight}"/><stop offset="60%" stop-color="${item.color}"/><stop offset="100%" stop-color="#070B09"/></radialGradient></defs>
+            </svg>
+            <span class="absolute top-4 left-4 px-2.5 py-1 rounded-full bg-white/10 text-champagne-300 text-[11px]">${item.gem} ・ ${item.cutLabel}</span>
+          </div>
+          <div class="p-6 flex-grow flex flex-col justify-between space-y-4">
+            <div><h3 class="font-serif-tc text-lg font-semibold text-ink">${item.title}</h3><p class="text-xs text-stone-500 mt-1">${item.metal}</p></div>
+            <div class="pt-3 border-t border-stone-100 flex items-center justify-between"><span class="font-serif-tc text-base font-semibold text-emeraldDeep-900">${item.priceText}</span><button onclick="openProductDetailPage(${item.id})" class="px-4 py-2 rounded-full bg-emeraldDeep-900 text-white text-xs font-medium">進入 1.4 單品詳細頁 →</button></div>
+          </div>
+        </div>
+      `).join('');
+    }
+    function filterClassicGrid(gem) {
+      document.querySelectorAll('.classic-filter-btn').forEach(btn => {
+        btn.className = (btn.textContent.includes(gem) || (gem === '全部' && btn.textContent === '全部')) ? 'classic-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-emeraldDeep-900 text-white' : 'classic-filter-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-stone-200';
+      });
+      renderClassicGrid(gem);
+    }
+    function openProductDetailPage(id) {
+      const item = masterpieces.find(m => m.id === id) || masterpieces[0];
+      currentDetailItem = item; detailRotationDeg = 0;
+      document.getElementById('detailProductSelector').value = String(item.id);
+      document.getElementById('detailPageTitle').textContent = item.title;
+      document.getElementById('detailPageCategory').textContent = `${item.gem} ・ ${item.cutLabel} ・ ${item.occasion}`;
+      document.getElementById('detailPagePrice').textContent = item.priceText;
+      document.getElementById('detailPageStory').textContent = item.story;
+      document.getElementById('specOrigin').textContent = item.origin;
+      document.getElementById('specCut').textContent = item.cutLabel;
+      document.getElementById('specMetal').textContent = item.metal;
+      document.getElementById('specCert').textContent = item.cert;
+      document.getElementById('detailCertTag').textContent = `✓ ${item.cert}`;
+      renderDetailSvg(); switchSub('1.4');
+    }
+    function renderDetailSvg() {
+      const item = currentDetailItem, stage = document.getElementById('detailPageSvgStage');
+      stage.style.transform = `rotate(${detailRotationDeg}deg) scale(${detailRotationDeg === 0 ? 1 : 1.08})`;
+      stage.innerHTML = `<svg class="w-56 h-56 drop-shadow-2xl" viewBox="0 0 220 220" fill="none"><circle cx="110" cy="110" r="92" stroke="#C5A059" stroke-width="1" stroke-dasharray="4 4"/><polygon points="110,24 196,110 110,196 24,110" stroke="#C5A059" stroke-width="1.6"/><ellipse cx="110" cy="110" rx="52" ry="40" fill="url(#detGrad)" stroke="#E5C785" stroke-width="3"/><defs><radialGradient id="detGrad" cx="0.35" cy="0.32" r="0.72"><stop offset="0%" stop-color="${item.highlight}"/><stop offset="58%" stop-color="${item.color}"/><stop offset="100%" stop-color="#070B09"/></radialGradient></defs></svg>`;
+    }
+    function setDetailAngle(deg, label) { detailRotationDeg = deg; document.getElementById('detailAngleBadge').textContent = label; renderDetailSvg(); }
+    function goSimWithDetail() {
+      const it = currentDetailItem;
+      window.location.href = `bespoke.html?gem=${it.simGemKey}&cut=${it.simCutKey}&mount=${it.simMountKey}&engraving=${encodeURIComponent(it.title.slice(0, 8))}#3.1`;
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      renderClassicGrid('全部');
+      const params = new URLSearchParams(location.search);
+      const pid = params.get('id');
+      if (pid) { openProductDetailPage(Number(pid)); }
+      else { const h = location.hash.replace('#', ''); switchSub(subTitles[h] ? h : '1.1'); }
+    });
+  </script>
+</body></html>
